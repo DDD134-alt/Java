@@ -1,5 +1,6 @@
 package com.human.mini_prj.controller;
 
+import com.human.mini_prj.dto.KakaoLoginReqDto;
 import com.human.mini_prj.dto.LoginReqDto;
 import com.human.mini_prj.dto.SignUpReqDto;
 import com.human.mini_prj.dto.TokenDto;
@@ -45,6 +46,12 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<TokenDto> login(@RequestBody LoginReqDto dto) {
         return ResponseEntity.ok(authService.login(dto.getEmail(), dto.getPwd()));
+    }
+
+    // 카카오 로그인
+    @PostMapping("/kakao")
+    public ResponseEntity<TokenDto> kakaoLogin(@RequestBody KakaoLoginReqDto dto) {
+        return ResponseEntity.ok(authService.kakaoLogin((dto.code())));
     }
 
     // 재발급

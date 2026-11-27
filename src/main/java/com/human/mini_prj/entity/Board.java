@@ -2,6 +2,7 @@ package com.human.mini_prj.entity;
 
 // 게시글 작성
 
+import com.human.mini_prj.constant.IndexStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,6 +30,19 @@ public class Board {
     // 게시글 제목
     @Column(length = 100, nullable = false)
     private String title;
+
+    @Column(nullable = false)
+    private int viewCount = 0;
+
+    @Enumerated(EnumType.STRING)
+    private IndexStatus indexStatus = IndexStatus.INDEXING;
+
+    // 색인 실패 사유
+    @Column(length = 500)
+    private String indexError;
+
+    // 마지막 색인 성공 시각
+    private LocalDateTime indexedAt;
 
     // 작성일
     private LocalDateTime regTime;

@@ -47,6 +47,8 @@ public class SecurityConfig {
                         .requestMatchers("/we/**","/chat/**").permitAll()       // 채팅은 JWT 제외 (자꾸 물어보면 번거로우니까)
                         .requestMatchers(HttpMethod.GET, "/board/**", "/comment/**").permitAll() // 목록·상세 조회
                         .anyRequest().authenticated())                                   // 글쓰기·수정·삭제·회원 API
+                // .permitAll() : 로그인 하지 않아도 접근 가능
+                // .authenticated() : 로그인시에만 접근 가능
                 .addFilterBefore(new JwtFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
